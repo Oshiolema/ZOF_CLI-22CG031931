@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ZOF - Web GUI</title>
+  <link rel="stylesheet" href="/static/tstyle.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Zero Of Functions (ZOF) - Web GUI</h1>
+    <form method="post">
+      <label>Function f(x):</label><br>
+      <input name="function" placeholder="e.g. x**3 - 2*x - 5" required style="width: 100%"><br><br>
+
+      <label>Method:</label>
+      <select name="method">
+        <option value="bisection">Bisection</option>
+        <option value="regula_falsi">Regula Falsi</option>
+        <option value="secant">Secant</option>
+        <option value="newton">Newton-Raphson</option>
+        <option value="fixed_point">Fixed Point</option>
+        <option value="modified_secant">Modified Secant</option>
+      </select><br><br>
+
+      <!-- Generic inputs: a, b, x0, x1, delta, tol, maxit -->
+      <label>a (left endpoint):</label><br>
+      <input name="a" placeholder="e.g. 1"><br>
+
+      <label>b (right endpoint):</label><br>
+      <input name="b" placeholder="e.g. 2"><br>
+
+      <label>x0:</label><br>
+      <input name="x0" placeholder="e.g. 1"><br>
+
+      <label>x1:</label><br>
+      <input name="x1" placeholder="e.g. 2"><br>
+
+      <label>delta (modified secant):</label><br>
+      <input name="delta" placeholder="e.g. 1e-3"><br>
+
+      <label>Tolerance:</label><br>
+      <input name="tol" placeholder="1e-6"><br>
+
+      <label>Max iterations:</label><br>
+      <input name="maxit" placeholder="50"><br><br>
+
+      <button type="submit">Compute</button>
+    </form>
+
+    <h2>Result</h2>
+    <pre id="result">{{ result or "No result yet." }}</pre>
+  </div>
+</body>
+</html>
